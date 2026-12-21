@@ -24,6 +24,8 @@ def write(name, text):
     if name == 'index.html':
         text = text.replace('</head>', '<link rel="stylesheet" href="van.css?v=1"><script src="van.js?v=1" defer></script></head>')
     text = text.replace('</head>', '<link rel="stylesheet" href="logo.css?v=1"></head>')
+    if name in ('index.html', 'services.html'):
+        text = text.replace('</head>', '<link rel="stylesheet" href="service-images.css?v=1"></head>')
     (ROOT / name).write_text(text, encoding='utf-8')
 
 def page(title, description, body, active=''):
@@ -39,8 +41,10 @@ def page(title, description, body, active=''):
 <footer><div class="wrap footer-grid"><div><a class="brand footer-brand" href="index.html"><img src="heritage-logo.png" alt="Heritage House Removals" width="175" height="70" loading="lazy"></a><p>From one treasured piece<br>to everything you call home.</p></div><div><h2>Explore</h2><a href="services.html">Our services</a><a href="how-it-works.html">How it works</a><a href="moving-guides.html">Moving guides</a><a href="contact.html">Contact the team</a></div><div><h2>Your move</h2><a href="quote.html">Request a quote</a><a href="house-removals.html">Home removals</a><a href="office-removals.html">Office relocations</a><a href="international-removals.html">Overseas moves</a></div><div><h2>Talk to us</h2><a href="tel:+447450171603">07450 171 603</a><a href="https://wa.me/447450171603">Message on WhatsApp ↗</a><p>Have a request already?<br>Keep your reference handy.</p></div></div><div class="wrap footer-bottom"><span>© {2026} Heritage House Removals</span><span><a href="privacy.html">Privacy</a> · <a href="admin.php">Admin login</a></span></div></footer>
 </body></html>'''
 
+SERVICE_IMAGE_LABELS = ["Moving boxes and a mover outside a house","Movers loading a sofa into a removal van","Office desks, chairs and packed moving boxes","Student belongings and a suitcase outside university accommodation","Wrapped household furniture in a shipping container at a port","Careful hands wrapping a ceramic vase for transport"]
+
 def cards():
-    return ''.join(f'''<article class="service-card"><div class="service-art art-{i}"><span class="service-number">{num}</span><span class="service-shape" aria-hidden="true">{['⌂','▱','▤','▧','◎','◇'][i]}</span></div><div class="card-copy"><h3><a href="{slug}.html">{title} <span aria-hidden="true">↗</span></a></h3><p>{desc}</p><a class="text-link" href="quote.html?move={slug}">Plan this move <span aria-hidden="true">→</span></a></div></article>''' for i,(slug,title,service,num,heading,desc,features,note) in enumerate(SERVICES))
+    return ''.join(f'''<article class="service-card"><div class="service-art art-{i}"><svg class="service-photo" viewBox="{(i % 3) * 512} {(i // 3) * 512} 512 512" preserveAspectRatio="xMidYMid slice" role="img" aria-label="{SERVICE_IMAGE_LABELS[i]}"><image href="service-scenes.jpg" width="1536" height="1024" decoding="async"/></svg><span class="service-number">{num}</span></div><div class="card-copy"><h3><a href="{slug}.html">{title} <span aria-hidden="true">↗</span></a></h3><p>{desc}</p><a class="text-link" href="quote.html?move={slug}">Plan this move <span aria-hidden="true">→</span></a></div></article>''' for i,(slug,title,service,num,heading,desc,features,note) in enumerate(SERVICES))
 
 def hero(kicker, title, text, extra=''):
     return f'<section class="page-hero"><div class="wrap"><p class="breadcrumb"><a href="index.html">Home</a> / {kicker}</p><p class="eyebrow">{kicker.upper()}</p><h1>{title}</h1><p class="lead">{text}</p>{extra}</div></section>'
