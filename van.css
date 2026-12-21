@@ -1,0 +1,36 @@
+/* Interactive Heritage driving scene. All selectors are scoped to this component. */
+.van-drive{--drive-time:5s;--scene-time:24s;--bounce-time:.65s;--cloud-time:48s;--motion-state:running}
+.van-scene{position:relative;isolation:isolate;width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:95px 7px 7px 7px;background:linear-gradient(#b8d5d5 0%,#e0e5ce 57%,#769274 57%,#769274 100%);border:1px solid #ffffff24}
+.van-sun{position:absolute;left:13%;top:10%;width:18%;aspect-ratio:1;border-radius:50%;background:#f3d9a0;box-shadow:0 0 60px #ffe2aa60}
+.van-clouds{position:absolute;left:0;top:15%;width:200%;height:10%;animation:van-drift var(--cloud-time) linear infinite}
+.van-clouds span{position:absolute;width:14%;height:40%;background:#ffffff80;border-radius:100px}
+.van-clouds span:before{content:"";position:absolute;bottom:15%;left:30%;height:200%;width:40%;border-radius:50%;background:#ffffff80}
+.van-clouds span:nth-child(1){left:8%}.van-clouds span:nth-child(2){left:35%;top:95%;transform:scale(.7)}.van-clouds span:nth-child(3){left:58%}.van-clouds span:nth-child(4){left:85%;top:95%;transform:scale(.7)}
+.van-hills{position:absolute;inset:0;width:100%;height:100%}
+.van-scenery{position:absolute;left:0;bottom:24%;width:200%;height:25%;animation:van-drift var(--scene-time) linear infinite}
+.van-scenery svg{width:100%;height:100%;display:block}
+.van-verge{position:absolute;left:0;bottom:26%;height:3%;width:200%;background:repeating-linear-gradient(90deg,#d9d3b0 0 6.25%,#acb491 6.25% 12.5%);animation:van-drift var(--drive-time) linear infinite}
+.van-road{position:absolute;left:-5%;bottom:0;width:110%;height:29%;background:linear-gradient(#617077,#3c5059);transform:skewY(4deg);transform-origin:center}
+.van-road:before{content:"";position:absolute;top:4%;left:0;right:0;height:2px;background:#f6eee2a3}
+.van-road-lines{position:absolute;top:66%;left:0;width:200%;height:6px;background:repeating-linear-gradient(90deg,#e8e2ca 0 6.25%,transparent 6.25% 12.5%);animation:van-drift var(--drive-time) linear infinite}
+.van-road-edge{position:absolute;bottom:5%;left:0;right:0;height:2px;background:#e9dfc99e}
+.van-vehicle{position:absolute;left:4%;bottom:10%;width:92%;animation:van-bounce var(--bounce-time) ease-in-out infinite alternate;transform-origin:60% 90%;z-index:2;filter:drop-shadow(0 10px 8px #13242e30)}
+.van-vehicle img{display:block;width:100%;height:auto;max-width:none;mix-blend-mode:normal}
+.van-shadow{position:absolute;z-index:1;left:15%;bottom:10%;width:73%;height:5%;border-radius:50%;background:#142c3960;filter:blur(8px);animation:van-shadow-pulse var(--bounce-time) ease-in-out infinite alternate}
+.van-scene-label{position:absolute;z-index:3;top:18px;right:17px;font-size:.52rem;letter-spacing:.1em;color:#1c3e48;display:flex;align-items:center;gap:7px;max-width:62%;font-weight:750}
+.van-scene-label .status-dot{background:#315c4d}
+.van-controls{display:flex;align-items:center;gap:8px;padding:14px 0 0;flex-wrap:wrap}
+.van-control{display:inline-flex;align-items:center;justify-content:space-between;gap:16px;min-height:40px;padding:8px 13px;border:1px solid #ffffff45;border-radius:4px;background:#ffffff09;color:#eef3ed;font:650 .72rem/1.4 system-ui;cursor:pointer}
+.van-control:hover,.van-control[aria-pressed="true"]{background:var(--gold,#e8bc78);color:#142d39;border-color:var(--gold,#e8bc78)}
+.van-animation-status{font-size:.64rem;color:#cbd9d6;margin-left:auto}
+.hero-visual .moving-note{position:static;transform:none;box-shadow:none;padding:15px 20px;margin-top:14px;border-radius:4px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hero-visual .moving-note span{font-size:1rem}.hero-visual .moving-note strong{font-size:.62rem;margin:0}
+.van-drive[data-speed="fast"]{--drive-time:1.9s;--scene-time:10s;--bounce-time:.3s;--cloud-time:28s}
+.van-motion{animation-play-state:var(--motion-state)}
+.van-drive[data-paused="true"],.van-drive[data-offscreen="true"],.van-drive[data-hidden="true"]{--motion-state:paused}
+@keyframes van-drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes van-bounce{from{transform:translateY(0) rotate(-.12deg)}to{transform:translateY(-2px) rotate(.12deg)}}
+@keyframes van-shadow-pulse{from{opacity:.55;transform:scaleX(1)}to{opacity:.4;transform:scaleX(.97)}}
+@media(max-width:800px){.van-scene{border-top-left-radius:65px}.van-scene-label{font-size:.42rem;top:14px;right:10px}.van-animation-status{flex-basis:100%;margin-left:0}.hero-visual .moving-note{display:block}.hero-visual .moving-note strong{margin-top:5px}}
+@media(max-width:560px){.van-scene{aspect-ratio:4/3}.van-scene-label{font-size:.48rem}.van-animation-status{flex-basis:auto;margin-left:auto}.hero-visual{max-width:none}.hero-visual .moving-note{display:flex}.van-control{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.van-drive:not([data-user-motion="true"]) .van-motion{animation:none}}
