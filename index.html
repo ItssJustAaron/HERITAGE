@@ -7,6 +7,7 @@
 <title>Heritage House Removals | UK &amp; Overseas Moves</title>
 <link rel="stylesheet" href="style.css">
 <script src="quote.js" defer></script>
+<script src="postcode.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -39,8 +40,24 @@
 <div class="fields">
 <label>Your name<input name="name" autocomplete="name" maxlength="100" required></label>
 <label>Contact number<input type="tel" name="phone" autocomplete="tel" maxlength="30" required></label><label class="wide">Service<select name="service" required><option value="">Select a service</option><option>Residential move</option><option>Commercial relocation</option><option>Overseas move</option><option>Packing or specialist transport</option><option>Other enquiry</option></select></label>
-<label>Moving from<input name="collection" placeholder="Town or postcode" maxlength="120" required></label>
-<label>Moving to<input name="delivery" placeholder="Town, postcode or country" maxlength="120" required></label>
+<div class="location-field">
+<label for="collection">Moving from</label>
+<input id="collection" name="collection" placeholder="UK postcode or town" maxlength="120" required autocomplete="off" list="collection-postcodes" aria-describedby="collection-help collection-status">
+<datalist id="collection-postcodes"></datalist>
+<small id="collection-help">Type a UK postcode and choose a suggestion, or enter a location manually.</small>
+<button class="button small postcode-find" type="button" data-location="collection">Show on map</button>
+<p id="collection-status" class="location-status" role="status"></p>
+<div id="collection-map" hidden><iframe title="Moving from postcode map" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe><a target="_blank" rel="noopener noreferrer">Open in Google Maps</a><small>Postcode area only. Add the house number and street in the details below.</small></div>
+</div>
+<div class="location-field">
+<label for="delivery">Moving to</label>
+<input id="delivery" name="delivery" placeholder="UK postcode, town or country" maxlength="120" required autocomplete="off" list="delivery-postcodes" aria-describedby="delivery-help delivery-status">
+<datalist id="delivery-postcodes"></datalist>
+<small id="delivery-help">Type a UK postcode and choose a suggestion, or enter a location manually.</small>
+<button class="button small postcode-find" type="button" data-location="delivery">Show on map</button>
+<p id="delivery-status" class="location-status" role="status"></p>
+<div id="delivery-map" hidden><iframe title="Moving to postcode map" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe><a target="_blank" rel="noopener noreferrer">Open in Google Maps</a><small>Postcode area only. Add the house number and street in the details below.</small></div>
+</div>
 <label class="wide">Preferred date <span>(optional)</span><input type="date" name="move_date"></label>
 <label class="wide">What are you moving? <span>(optional)</span><textarea name="details" rows="3" maxlength="700" placeholder="Items, packing needs or access details"></textarea></label>
 </div>
