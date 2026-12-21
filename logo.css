@@ -1,0 +1,7 @@
+/* Restored full Heritage wordmark, including the original architectural motif. */
+.brand img{display:block;width:210px;height:auto;max-width:100%;mix-blend-mode:normal;object-fit:contain}
+.footer-brand{padding:9px 13px;background:#fbfaf7}
+.footer-brand img{width:180px}
+@media(max-width:1050px){header .brand img{width:190px}}
+@media(max-width:800px){header .brand img{width:172px}}
+@media(max-width:380px){header .brand img{width:154px}}
