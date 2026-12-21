@@ -25,14 +25,15 @@
       if (value.length < 2) return;
       if (controller) controller.abort();
       controller = new AbortController();
+      const activeController = controller;
       const request = ++revision;
-      const timeout = setTimeout(() => controller.abort(), 8000);
+      const timeout = setTimeout(() => activeController.abort(), 8000);
       status.textContent = exact ? 'Finding postcode…' : 'Searching UK postcodes…';
       try {
         const path = exact
           ? '/' + encodeURIComponent(compact(value))
           : '?query=' + encodeURIComponent(compact(value)) + '&limit=8';
-        const response = await fetch('https://api.postcodes.io/postcodes' + path, {signal: controller.signal, credentials: 'omit'});
+        const response = await fetch('https://api.postcodes.io/postcodes' + path, {signal: activeController.signal, credentials: 'omit'});
         const data = await response.json();
         if (request !== revision) return;
         if (!response.ok || !data.result || (!exact && !data.result.length)) {
