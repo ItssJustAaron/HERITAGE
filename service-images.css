@@ -1,0 +1,8 @@
+/* Heritage navy, cream and gold service illustrations shared by the home and services grids. */
+.service-art{height:240px;padding:0;isolation:isolate}
+.service-photo{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:hidden;transition:transform .35s ease}
+.service-card:hover .service-photo{transform:scale(1.035)}
+.service-art .service-number{position:absolute;top:15px;left:15px;z-index:1;display:grid;place-items:center;min-width:32px;min-height:30px;padding:5px 8px;border:1px solid #f6f3ebcc;border-radius:4px;background:#e8bc78f2;color:#17333d;font-size:.67rem;font-weight:750;box-shadow:0 2px 8px #142d3915}
+@media(max-width:800px){.service-art{height:200px}}
+@media(max-width:560px){.service-card{display:flex;flex-direction:column}.service-art{width:100%;height:210px;min-height:210px;flex-shrink:0}.card-copy{padding:24px}.card-copy h3{font-size:1.55rem}.card-copy p{font-size:.88rem}}
+@media(prefers-reduced-motion:reduce){.service-photo{transition:none}.service-card:hover .service-photo{transform:none}}
