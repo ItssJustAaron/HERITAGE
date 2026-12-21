@@ -40,9 +40,9 @@ try {
 ?>
 <!doctype html>
 <html lang="en-GB">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Booking admin | Heritage House Removals</title><link rel="stylesheet" href="style.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Booking admin | Heritage House Removals</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="logo.css?v=1"></head>
 <body>
-<header><div class="wrap bar"><a class="brand" href="./"><img src="logo.jpg" alt="Heritage House Removals" width="175" height="70"></a><a href="./">Back to website</a></div></header>
+<header><div class="wrap bar"><a class="brand" href="./"><img src="heritage-logo.png" alt="Heritage House Removals" width="175" height="70"></a><a href="./">Back to website</a></div></header>
 <main class="wrap section admin">
 <p class="eyebrow">HERITAGE HOUSE REMOVALS</p><h1>Booking requests</h1>
 <p>Requests submitted through the website, newest first.</p>
