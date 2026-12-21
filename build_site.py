@@ -21,6 +21,8 @@ def write(name, text):
     text = text.replace(' pattern="[+0-9 ().\\-]{7,30}"', '')
     text = text.replace('These are stored in the website’s booking database so the team can discuss your enquiry.', 'On a PHP-enabled installation, these are saved to the booking database so the team can discuss your enquiry. On GitHub Pages, the form prepares a WhatsApp message instead; you must open WhatsApp and send it yourself. A request is not saved to a website database on GitHub Pages.')
     text = text.replace('Your request is saved with a reference. Keep it handy when calling or following up on WhatsApp.', 'On this GitHub Pages website, the completed form prepares a WhatsApp message for you to review and send. On a PHP-enabled installation, submitted requests are saved with a reference to use when following up.')
+    if name == 'index.html':
+        text = text.replace('</head>', '<link rel="stylesheet" href="van.css?v=1"><script src="van.js?v=1" defer></script></head>')
     (ROOT / name).write_text(text, encoding='utf-8')
 
 def page(title, description, body, active=''):
@@ -45,7 +47,29 @@ def hero(kicker, title, text, extra=''):
 def guide_cards():
     return ''.join(f'<a class="guide-card" href="{slug}.html"><span class="eyebrow">MOVING NOTES / 0{i+1}</span><h3>{title}</h3><p>{desc}</p><span class="text-link">Read the guide →</span></a>' for i,(slug,title,desc,parts) in enumerate(GUIDES))
 
-home = '''<section class="home-hero"><div class="wrap hero-grid"><div class="hero-copy"><p class="eyebrow">A LITTLE PLANNING. A BIG NEW CHAPTER.</p><h1>Good things<br>are <em>moving.</em></h1><p class="lead">Your first flat. A bigger office. That perfect sofa.<br>Let’s get it where it belongs.</p><div class="actions"><a class="button gold" href="quote.html">Get my free quote <span aria-hidden="true">↗</span></a><a class="hero-call" href="tel:+447450171603">Talk to our team</a></div><div class="hero-points"><span>Home &amp; office</span><span>Single items</span><span>UK &amp; overseas</span></div></div><div class="hero-visual"><img src="moving-truck.jpg" alt="Heritage House Removals truck" width="510" height="211"><div class="visual-caption"><span class="status-dot" aria-hidden="true"></span> YOUR NEXT CHAPTER, DELIVERED.</div><div class="moving-note"><span>From A to a new beginning.</span><strong>Let’s make your move.</strong></div></div></div></section>
+home = '''<section class="home-hero"><div class="wrap hero-grid"><div class="hero-copy"><p class="eyebrow">A LITTLE PLANNING. A BIG NEW CHAPTER.</p><h1>Good things<br>are <em>moving.</em></h1><p class="lead">Your first flat. A bigger office. That perfect sofa.<br>Let’s get it where it belongs.</p><div class="actions"><a class="button gold" href="quote.html">Get my free quote <span aria-hidden="true">↗</span></a><a class="hero-call" href="tel:+447450171603">Talk to our team</a></div><div class="hero-points"><span>Home &amp; office</span><span>Single items</span><span>UK &amp; overseas</span></div></div><div class="hero-visual">
+<div class="van-drive" data-van-drive data-paused="false" data-speed="cruise">
+<div class="van-scene" role="img" aria-label="Heritage House Removals truck driving along a country road">
+<div class="van-sun" aria-hidden="true"></div>
+<div class="van-clouds van-motion" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<svg class="van-hills" viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true"><path fill="#b9c9ad" d="M0 245Q110 135 240 245T500 225T800 205V600H0Z"/><path fill="#7e9c83" d="M0 300Q170 205 330 300T650 270T850 295V600H0Z"/><path fill="#537b67" d="M0 355Q220 275 440 355T850 330V600H0Z"/></svg>
+<div class="van-scenery van-motion" aria-hidden="true">
+<svg viewBox="0 0 1600 150" preserveAspectRatio="none"><g id="roadside-a"><path d="M60 138V53L107 18L154 53V138Z" fill="#e8dcc5"/><path d="M50 54L107 11L165 54" fill="none" stroke="#a56b51" stroke-width="12"/><path d="M96 138V96H120V138M74 63H91V83H74M126 63H143V83H126" fill="#315360"/><path d="M290 145V43M278 60L290 8L304 60M268 96L290 34L316 96" fill="#365e50" stroke="#365e50" stroke-width="8"/><path d="M590 145V76" stroke="#6b6552" stroke-width="9"/><circle cx="590" cy="62" r="37" fill="#426d55"/><path d="M720 145V54" stroke="#6b6552" stroke-width="8"/><circle cx="720" cy="45" r="28" fill="#365f50"/></g><use href="#roadside-a" x="800"/></svg>
+</div>
+<div class="van-verge van-motion" aria-hidden="true"></div>
+<div class="van-road" aria-hidden="true"><div class="van-road-lines van-motion"></div><div class="van-road-edge"></div></div>
+<div class="van-shadow van-motion" aria-hidden="true"></div>
+<div class="van-vehicle van-motion"><img src="heritage-truck-cutout.png" alt="" width="1536" height="1024" fetchpriority="high" decoding="async"></div>
+<div class="van-scene-label" aria-hidden="true"><span class="status-dot"></span> ON THE ROAD TO YOUR NEXT CHAPTER</div>
+</div>
+<div class="van-controls" role="group" aria-label="Truck animation controls">
+<button type="button" class="van-control" data-van-toggle aria-pressed="false" aria-label="Pause truck animation">Pause <span aria-hidden="true">Ⅱ</span></button>
+<button type="button" class="van-control" data-van-speed aria-pressed="false" aria-label="Turn on fast driving">Cruise <span aria-hidden="true">→</span></button>
+<span class="van-animation-status" role="status" data-van-status>Taking the scenic route.</span>
+</div>
+</div>
+<div class="moving-note"><span>From A to a new beginning.</span><strong>Let’s make your move.</strong></div>
+</div></div></section>
 <section class="quick-start wrap" aria-labelledby="quick-title"><div><p class="eyebrow">WHERE SHALL WE START?</p><h2 id="quick-title">Your move, your way.</h2></div><form action="quote.html" method="get" class="quick-form"><label>What are you moving?<select name="move"><option value="house-removals">A home or flat</option><option value="furniture-delivery">Furniture or single items</option><option value="office-removals">An office</option><option value="student-removals">Student belongings</option><option value="international-removals">An overseas move</option><option value="packing-services">Packing or specialist items</option></select></label><button class="button" type="submit">Start my quote ↗</button></form></section>
 <div class="promise-strip wrap"><span>One item or a whole home</span><span>A quote for your move</span><span>Speak directly to the team</span></div>
 <section class="wrap section" id="services"><div class="section-heading"><div><p class="eyebrow">ROOM FOR EVERY KIND OF MOVE</p><h2>What’s coming<br>with you?</h2></div><p>A few boxes or a new beginning.<br>Choose the service that fits your plans.</p></div><div class="service-grid">'''+cards()+'''</div></section>
